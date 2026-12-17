@@ -33,7 +33,7 @@ const part=(q,p)=>!good(q,p)&&[...p].some(i=>q.o[i][2]);
 function draw(h){app.innerHTML=h;scrollTo(0,0)}
 function btn(text,fn,cls='p'){const b=document.createElement('button');b.className=cls;b.textContent=text;b.onclick=fn;app.appendChild(b);return b}
 function back(fn){const b=btn('',fn,'back');b.setAttribute('aria-label','Wstecz');b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>';app.prepend(b);return b}
-function home(){clearInterval(tick);draw('<h1>Testy</h1><p class="m">Wybierz przedmiot. Test to 60 losowych pytań.</p>');for(const k in NAMES)btn(`${NAMES[k]} (${DB[k].length} pytań)`,()=>start(k),'');app.insertAdjacentHTML('beforeend','<div class="help">iOS (Safari) → Udostępnij → Do ekranu głównego<br>Android (Chrome) → Menu ⋮ → Dodaj do ekranu głównego</div>')}
+function home(){clearInterval(tick);draw('<h1>Testy</h1><p class="m">Wybierz przedmiot. Test to 60 losowych pytań.</p>');for(const k in NAMES)btn(`${NAMES[k]} (${DB[k].length} pytań)`,()=>start(k),'');app.insertAdjacentHTML('beforeend','<div class="help">iOS (Safari) → Udostępnij → Do ekranu głównego<br>Android (Chrome) → Więcej ⋮ → Zainstaluj i utwórz skrót → Utwórz skrót</div>')}
 function start(k){const a=[...DB[k]];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
 S={k,q:a.slice(0,60),a:[],i:0,t0:Date.now()};clearInterval(tick);tick=setInterval(()=>{const e=document.getElementById('time');if(e)e.textContent='Czas - '+fmt(Date.now()-S.t0)},500);ask()}
 function ask(){const q=S.q[S.i],p=new Set(),multi=q.o.filter(o=>o[2]).length>1;

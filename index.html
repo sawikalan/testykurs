@@ -47,5 +47,5 @@ const grade=n=>n>=54?5:n>=48?4:n>=36?3:2;
 function result(){draw(`<h2>${NAMES[S.k]}</h2><div class="big">${grade(score())}</div><p class="m" style="text-align:center">Punkty: ${score()}/${S.q.length}</p><p style="text-align:center">Czas: ${fmt(S.time)}</p>`);btn('Pokaż podsumowanie',summary);back(home)}
 function summary(){draw(`<h2>Podsumowanie: ${score()}/${S.q.length}</h2><p>Czas wykonania: <b>${fmt(S.time)}</b></p>`+S.q.map((q,n)=>{const p=S.a[n];return `<div class="c"><div class="${good(q,p)?'g':part(q,p)?'y':'r'}">${n+1}. ${good(q,p)?'✓ Dobrze':part(q,p)?'◐ Częściowo dobrze':'✗ Źle'}</div><b>${esc(q.t)}</b>${imgs(q.i)}`+q.o.map((o,i)=>{const s=p.has(i),c=o[2];return `<div class="${s?(c?(part(q,p)?'y':'g'):'r'):''}">${L[i]}) ${esc(o[0])}${s?(c?' ✓ Twój wybór':' ✗ Twój wybór'):c?' <span class="g">← prawidłowa</span>':''}${imgs(o[1])}</div>`}).join('')+'</div>'}).join(''));back(home)}
 home();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})}));
 </script></body></html>
